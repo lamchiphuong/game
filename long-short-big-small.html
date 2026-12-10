@@ -51,6 +51,7 @@ h1 small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .cloud::after{width:40px;height:40px;left:62px;top:-16px}
 .scene{position:absolute;inset:0;display:none}
 .scene.on{display:block}
+.layer{position:absolute;inset:0}
 
 /* label */
 .label{
@@ -96,11 +97,69 @@ body.quiz:not(.revealed) .label .en{filter:blur(0)}
   color:#fff;font-size:30px;font-weight:900;transform:rotateY(14deg) rotateX(16deg);
   animation:nudge 1.4s ease-in-out infinite;
 }
+.knob.flatknob{transform:none}
 @keyframes nudge{0%,100%{margin-left:0}50%{margin-left:10px}}
 .rshadow{position:absolute;left:80px;top:362px;height:26px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(60,40,0,.32),rgba(60,40,0,0) 70%)}
+.fshadow{position:absolute;left:74px;top:362px;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(60,40,0,.32),rgba(60,40,0,0) 70%)}
 
-/* sphere */
+/* flat objects lying on the floor */
+.flat{position:absolute;left:70px;bottom:70px}
+
+/* pencil */
+.pen{position:relative;width:100%;height:100%;display:flex;align-items:stretch;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+.pen .er{width:26px;background:linear-gradient(180deg,#ffc2d4,#ec5a8c 55%,#c23a6a);border-radius:10px 0 0 10px}
+.pen .fe{width:18px;background:linear-gradient(180deg,#f7f7f7,#9aa3b2 50%,#d8dde6);
+  box-shadow:inset 3px 0 0 rgba(0,0,0,.12),inset -3px 0 0 rgba(0,0,0,.12)}
+.pen .bd{flex:1;background:linear-gradient(180deg,#fff0a0,#ffc928 45%,#d99d00);
+  box-shadow:inset 0 10px 0 -7px rgba(255,255,255,.5),inset 0 -10px 0 -7px rgba(120,70,0,.25)}
+.pen .wd{width:46px;background:linear-gradient(90deg,#f6dcaa 0 68%,#2d2d2d 68%);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* caterpillar */
+.cat{position:relative;width:100%;height:100%}
+.cat i{position:absolute;bottom:8px;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,var(--a),var(--b) 72%);
+  box-shadow:inset -6px -8px 12px rgba(0,0,0,.18);animation:bob 1.2s ease-in-out infinite}
+.cat i::after{content:"";position:absolute;left:11px;bottom:-8px;width:32px;height:10px;
+  background:radial-gradient(circle at 5px 5px,#3f2a14 0 5px,transparent 6px),radial-gradient(circle at 27px 5px,#3f2a14 0 5px,transparent 6px)}
+.cat b{position:absolute;bottom:4px;width:66px;height:66px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ffe39a,#f59e0b 75%);
+  box-shadow:inset -6px -8px 12px rgba(0,0,0,.18);animation:bob 1.2s ease-in-out infinite}
+.cat b::before{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(circle at 36px 22px,#222 0 4px,transparent 5px),
+   radial-gradient(circle at 54px 22px,#222 0 4px,transparent 5px),
+   radial-gradient(circle at 34px 21px,#fff 0 9px,transparent 10px),
+   radial-gradient(circle at 54px 21px,#fff 0 9px,transparent 10px)}
+.cat b::after{content:"";position:absolute;left:32px;bottom:14px;width:26px;height:12px;
+  border-bottom:4px solid #7a2e2e;border-radius:0 0 20px 20px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* train */
+.tr{display:flex;align-items:flex-end;gap:6px;height:100%}
+.cr{position:relative;width:68px;height:70px;flex:none}
+.cr .cb{position:absolute;left:0;right:0;bottom:12px;height:46px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,0) 40%,rgba(0,0,0,.2)),var(--c)}
+.cr .cb::before{content:"";position:absolute;left:7px;width:54px;top:8px;height:16px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,#e1f4ff 0 14px,transparent 14px 20px)}
+.cr::after,.eng::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:24px}
+.cr::after{background:
+  radial-gradient(circle at 16px 12px,#2b3350 0 9px,transparent 10px),
+  radial-gradient(circle at 52px 12px,#2b3350 0 9px,transparent 10px)}
+.eng{position:relative;width:96px;height:70px;flex:none}
+.eng::after{background:
+  radial-gradient(circle at 16px 12px,#2b3350 0 9px,transparent 10px),
+  radial-gradient(circle at 48px 12px,#2b3350 0 9px,transparent 10px),
+  radial-gradient(circle at 80px 12px,#2b3350 0 9px,transparent 10px)}
+.eng .bo{position:absolute;left:0;bottom:12px;width:96px;height:38px;border-radius:6px 16px 6px 6px;
+  background:linear-gradient(180deg,#ff9a9a,#ef4444 55%,#b91c1c)}
+.eng .bo::after{content:"";position:absolute;right:-3px;top:12px;width:12px;height:12px;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 3px #fff3}
+.eng .cab{position:absolute;left:0;bottom:12px;width:38px;height:58px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#d63a3a,#991b1b)}
+.eng .cab::before{content:"";position:absolute;left:8px;top:10px;width:20px;height:18px;border-radius:4px;background:#e1f4ff}
+.eng .ch{position:absolute;left:68px;bottom:48px;width:16px;height:22px;border-radius:3px 3px 0 0;background:#333}
+
+/* sphere + emoji objects */
 .ball-wrap{position:absolute;left:0;right:0;top:0;bottom:0}
 .ball{
   position:absolute;left:50%;bottom:72px;--D:200px;width:var(--D);height:var(--D);
@@ -119,6 +178,14 @@ body.quiz:not(.revealed) .label .en{filter:blur(0)}
    radial-gradient(ellipse 22% 98% at 50% 50%,transparent 62%,rgba(255,255,255,.22) 64%,transparent 68%),
    radial-gradient(ellipse 98% 22% at 50% 50%,transparent 62%,rgba(0,0,0,.12) 64%,transparent 68%);
 }
+.emo{
+  position:absolute;left:50%;bottom:70px;--D:200px;width:var(--D);height:var(--D);
+  margin-left:calc(var(--D) / -2);display:none;align-items:center;justify-content:center;
+  font-size:calc(var(--D) * .8);line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  filter:drop-shadow(0 6px 4px rgba(60,40,0,.25));
+  animation:breath 2.4s ease-in-out infinite;transform-origin:50% 100%;
+}
 @keyframes breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
 .bshadow{position:absolute;left:50%;bottom:52px;height:34px;border-radius:50%;transform:translateX(-50%);
   background:radial-gradient(ellipse at center,rgba(80,50,0,.35),rgba(80,50,0,0) 70%)}
@@ -127,11 +194,22 @@ body.quiz:not(.revealed) .label .en{filter:blur(0)}
   color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;
   box-shadow:0 6px 0 rgba(0,0,0,.18);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
-.ref{position:absolute;right:70px;bottom:72px;font-size:76px;line-height:1;text-align:center}
-.ref small{display:block;font-size:14px;font-weight:900;color:var(--muted);margin-top:2px}
+.ref{position:absolute;right:56px;bottom:70px;font-size:76px;line-height:1;text-align:center;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ref small{display:block;font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-size:14px;font-weight:900;color:var(--muted);margin-top:2px}
 
 /* controls */
 .panel{background:var(--card);border-radius:22px;margin-top:12px;padding:12px 14px;box-shadow:0 4px 14px rgba(60,100,160,.12)}
+.objs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.obj{
+  display:flex;align-items:center;gap:6px;border:3px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-weight:900;font-size:15px;padding:6px 12px 6px 8px;border-radius:999px;cursor:pointer;
+  transition:transform .12s,border-color .12s,background .12s
+}
+.obj .ic{font-size:26px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.obj:active{transform:scale(.96)}
+.obj.active{border-color:var(--blue);background:#eef5ff}
+body.size .obj.active{border-color:var(--orange);background:#fff6ec}
 .sliderrow{display:flex;align-items:center;gap:12px}
 .sliderrow .end{font-weight:900;font-size:14px;min-width:60px;text-align:center}
 input[type=range]{flex:1;height:36px;-webkit-appearance:none;appearance:none;background:transparent}
@@ -162,21 +240,21 @@ body.quiz:not(.revealed) .wcard .en,body.quiz:not(.revealed) .wcard .vi{filter:b
 .btn.reveal{background:var(--orange);color:#fff;display:none}
 body.quiz:not(.revealed) .btn.reveal{display:inline-block}
 .swatches{display:none;gap:6px;align-items:center;margin-left:auto}
-body.size .swatches{display:flex}
+body.size.o-ball .swatches{display:flex}
 .sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfdcef;cursor:pointer;padding:0}
 .sw.on{box-shadow:0 0 0 3px var(--ink)}
 .hint{font-size:13px;color:var(--muted);margin:8px 2px 0;font-weight:700}
-.rulerbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}
 @media (max-width:560px){
   h1{font-size:17px}.tab{font-size:15px;padding:9px 12px}
   .wcard .en{font-size:21px}.btn{font-size:13px;padding:9px 10px}
+  .obj{font-size:13px;padding:5px 10px 5px 6px}.obj .ic{font-size:22px}
 }
 </style>
 </head>
 <body class="len">
 <div class="app">
   <header>
-    <h1>Vocabulary in 3D<small>Pick a word pair, then drag to show the children</small></h1>
+    <h1>Vocabulary in 3D<small>Pick a word pair and an object, then drag to show the children</small></h1>
     <div class="tabs">
       <button class="tab active" data-pair="len">Long – Short</button>
       <button class="tab" data-pair="size">Big – Small</button>
@@ -191,17 +269,24 @@ body.size .swatches{display:flex}
 
       <!-- LONG / SHORT -->
       <div class="scene scene-len on" id="sceneLen">
-        <div class="rshadow" id="rshadow"></div>
-        <div class="persp">
-          <div class="ruler" id="ruler">
-            <div class="f back"></div>
-            <div class="f bottom"></div>
-            <div class="f left"></div>
-            <div class="f top"></div>
-            <div class="f right"></div>
-            <div class="f front" id="rfront"></div>
-            <div class="knob" id="rknob">↔</div>
+        <div class="layer" id="rulerGroup">
+          <div class="rshadow" id="rshadow"></div>
+          <div class="persp">
+            <div class="ruler" id="ruler">
+              <div class="f back"></div>
+              <div class="f bottom"></div>
+              <div class="f left"></div>
+              <div class="f top"></div>
+              <div class="f right"></div>
+              <div class="f front" id="rfront"></div>
+              <div class="knob" id="rknob">↔</div>
+            </div>
           </div>
+        </div>
+        <div class="layer" id="flatGroup" style="display:none">
+          <div class="fshadow" id="fshadow"></div>
+          <div class="flat" id="flat"></div>
+          <div class="knob flatknob" id="fknob">↔</div>
         </div>
       </div>
 
@@ -210,6 +295,7 @@ body.size .swatches{display:flex}
         <div class="ball-wrap">
           <div class="bshadow" id="bshadow"></div>
           <div class="ball" id="ball"></div>
+          <div class="emo" id="emo"></div>
           <div class="bknob" id="bknob">⤢</div>
           <div class="ref" id="ref">🍎<small>apple</small></div>
         </div>
@@ -221,6 +307,7 @@ body.size .swatches{display:flex}
   </div>
 
   <div class="panel">
+    <div class="objs" id="objs"></div>
     <div class="sliderrow">
       <span class="end" id="endLo">SHORT</span>
       <input type="range" id="slider" min="0" max="100" value="50" aria-label="Adjust">
@@ -236,20 +323,34 @@ body.size .swatches{display:flex}
       <button class="btn on" id="bVi">Sentence</button>
       <button class="btn" id="bQuiz">❓ Quiz</button>
       <button class="btn reveal" id="bReveal">Show answer</button>
-      <button class="btn on" id="bRef" style="display:none">🍎 Compare</button>
+      <button class="btn on" id="bRef" style="display:none">⚖️ Compare</button>
       <button class="btn" id="bFull">⛶ Fullscreen</button>
       <div class="swatches" id="swatches"></div>
     </div>
-    <p class="hint" id="hint">Drag the green button right to make the ruler longer, left to make it shorter. Tap a word card to stretch it automatically.</p>
+    <p class="hint" id="hint"></p>
   </div>
 </div>
 
 <script>
 (function(){
   const $ = s => document.querySelector(s);
-  const PAIRS = {
-    len:  {hi:{en:'long', vi:'The ruler is long.'},  lo:{en:'short',vi:'The ruler is short.'}},
-    size: {hi:{en:'big',  vi:'The ball is big.'},   lo:{en:'small',vi:'The ball is small.'}}
+
+  /* ---------- objects ---------- */
+  const OBJS = {
+    len: [
+      {id:'ruler',       name:'ruler',       icon:'📏'},
+      {id:'pencil',      name:'pencil',      icon:'✏️'},
+      {id:'caterpillar', name:'caterpillar', icon:'🐛'},
+      {id:'train',       name:'train',       icon:'🚂'}
+    ],
+    size: [
+      {id:'ball',    name:'ball',    icon:'🔴',                  ref:['🍎','apple']},
+      {id:'apple',   name:'apple',   icon:'🍎', emoji:'🍎',      ref:['✋','hand']},
+      {id:'balloon', name:'balloon', icon:'🎈', emoji:'🎈',      ref:['🍎','apple']},
+      {id:'house',   name:'house',   icon:'🏠', emoji:'🏠',      ref:['🧒','child']},
+      {id:'tree',    name:'tree',    icon:'🌳', emoji:'🌳',      ref:['🧒','child']},
+      {id:'cookie',  name:'cookie',  icon:'🍪', emoji:'🍪',      ref:['✋','hand']}
+    ]
   };
   const COLORS = [
     ['#ff9a9a','#ef4444','#8f1d1d'],
@@ -258,12 +359,25 @@ body.size .swatches{display:flex}
     ['#ffe58a','#f5b400','#9a6a00']
   ];
   const LMIN=100, LMAX=560, CM=20, DMIN=50, DMAX=270;
-  const st = {pair:'len', v:{len:.5,size:.5}, sound:true, vi:true, quiz:false, revealed:false, ref:true, color:0};
-  let prevWord = null, speakTimer = null, tween = null, u = 1;
+  const st = {pair:'len', v:{len:.5,size:.5}, obj:{len:'ruler',size:'ball'}, sound:true, vi:true, quiz:false, revealed:false, ref:true, color:0};
+  let prevWord = null, speakTimer = null, tween = null, u = 1, dragging = false;
+  let objKey = '', flatKey = '';
+
+  const curObj = P => OBJS[P].find(o=>o.id===st.obj[P]);
+  const PR = P => {
+    const o = curObj(P);
+    const hi = P==='len' ? 'long'  : 'big';
+    const lo = P==='len' ? 'short' : 'small';
+    return {
+      hi:{en:hi, vi:'The '+o.name+' is '+hi+'.'},
+      lo:{en:lo, vi:'The '+o.name+' is '+lo+'.'}
+    };
+  };
 
   const stage=$('#stage'), world=$('#world');
   const ruler=$('#ruler'), rfront=$('#rfront'), rknob=$('#rknob'), rshadow=$('#rshadow');
-  const ball=$('#ball'), bshadow=$('#bshadow'), bknob=$('#bknob'), refEl=$('#ref');
+  const flat=$('#flat'), fknob=$('#fknob'), fshadow=$('#fshadow');
+  const ball=$('#ball'), emo=$('#emo'), bshadow=$('#bshadow'), bknob=$('#bknob'), refEl=$('#ref');
   const label=$('#label'), lEn=$('#lEn'), lVi=$('#lVi'), chip=$('#chip');
   const slider=$('#slider');
 
@@ -286,7 +400,7 @@ body.size .swatches{display:flex}
     }catch(e){}
   }
 
-  /* ---------- render ---------- */
+  /* ---------- helpers ---------- */
   function wordOf(v){ return v<=.2 ? 'lo' : v>=.8 ? 'hi' : null; }
 
   function buildTicks(L){
@@ -307,35 +421,101 @@ body.size .swatches{display:flex}
     rfront.innerHTML=h;
   }
 
+  /* flat objects lying on the floor: returns {key, html, w, h, chip} */
+  function buildFlat(id, L){
+    if(id==='pencil'){
+      return {key:'pencil', w:L, h:38, chip:'Length: '+Math.round(L/CM)+' cm',
+        html:'<div class="pen"><i class="er"></i><i class="fe"></i><i class="bd"></i><i class="wd"></i></div>'};
+    }
+    if(id==='caterpillar'){
+      const n = Math.max(2, Math.round(L/42));
+      const segCols = [['#d4f59a','#4cbb4a'],['#b8ee7a','#2f9e44']];
+      let h='<div class="cat">';
+      for(let i=0;i<n-1;i++){
+        const c=segCols[i%2];
+        h+='<i style="left:'+(i*40)+'px;--a:'+c[0]+';--b:'+c[1]+';animation-delay:'+(-i*0.15)+'s"></i>';
+      }
+      h+='<b style="left:'+((n-1)*40)+'px;animation-delay:'+(-(n-1)*0.15)+'s"></b></div>';
+      return {key:'cat'+n, w:(n-1)*40+66, h:70, chip:'Body parts: '+n, html:h};
+    }
+    if(id==='train'){
+      const n = Math.max(1, Math.round((L-96)/74));
+      const cols = ['#3b82f6','#22b573','#ff8a2b','#ec5a8c','#a855f7'];
+      let h='<div class="tr">';
+      for(let i=0;i<n;i++) h+='<div class="cr" style="--c:'+cols[i%cols.length]+'"><div class="cb"></div></div>';
+      h+='<div class="eng"><div class="ch"></div><div class="bo"></div><div class="cab"></div></div></div>';
+      return {key:'train'+n, w:n*74+96, h:70, chip:'Cars: '+(n+1), html:h};
+    }
+    return null;
+  }
+
+  function buildObjs(P){
+    const k = P+':'+st.obj[P];
+    if(k===objKey) return;
+    objKey = k;
+    const box=$('#objs'); box.innerHTML='';
+    OBJS[P].forEach(o=>{
+      const b=document.createElement('button');
+      b.className='obj'+(o.id===st.obj[P]?' active':'');
+      b.innerHTML='<span class="ic">'+o.icon+'</span><span>'+o.name+'</span>';
+      b.addEventListener('click',()=>{
+        if(tween){cancelAnimationFrame(tween);tween=null;}
+        st.obj[P]=o.id; st.revealed=false; flatKey=''; render();
+        if(st.sound) speak(o.name);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- render ---------- */
   function render(){
-    const P = st.pair, v = st.v[P];
-    document.body.className = P + (st.quiz?' quiz':'') + (st.revealed?' revealed':'');
+    const P = st.pair, v = st.v[P], o = curObj(P);
+    document.body.className = P + ' o-' + o.id + (st.quiz?' quiz':'') + (st.revealed?' revealed':'');
     $('#sceneLen').classList.toggle('on', P==='len');
     $('#sceneSize').classList.toggle('on', P==='size');
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.pair===P));
+    buildObjs(P);
 
     if(P==='len'){
       const L = LMIN + v*(LMAX-LMIN);
-      ruler.style.setProperty('--L', L+'px');
-      buildTicks(L);
-      rknob.style.left = (L + 8) + 'px';
-      rshadow.style.width = (L*0.95) + 'px';
+      const isRuler = o.id==='ruler';
+      $('#rulerGroup').style.display = isRuler ? 'block' : 'none';
+      $('#flatGroup').style.display  = isRuler ? 'none'  : 'block';
       chip.style.display='block';
-      chip.textContent = 'Length: ' + Math.round(L/CM) + ' cm';
+      if(isRuler){
+        ruler.style.setProperty('--L', L+'px');
+        buildTicks(L);
+        rknob.style.left = (L + 8) + 'px';
+        rshadow.style.width = (L*0.95) + 'px';
+        chip.textContent = 'Length: ' + Math.round(L/CM) + ' cm';
+      } else {
+        const f = buildFlat(o.id, L);
+        if(f.key!==flatKey){ flat.innerHTML=f.html; flatKey=f.key; }
+        flat.style.width=f.w+'px'; flat.style.height=f.h+'px';
+        fknob.style.left=(70+f.w+10)+'px';
+        fknob.style.top=(440-70-f.h/2)+'px';
+        fshadow.style.width=(f.w*0.97)+'px';
+        chip.textContent=f.chip;
+      }
     } else {
       const D = DMIN + v*(DMAX-DMIN);
-      ball.style.setProperty('--D', D+'px');
+      const isBall = o.id==='ball';
+      ball.style.display = isBall ? 'block' : 'none';
+      emo.style.display  = isBall ? 'none'  : 'flex';
+      if(isBall){ ball.style.setProperty('--D', D+'px'); }
+      else { emo.style.setProperty('--D', D+'px'); if(emo.textContent!==o.emoji) emo.textContent=o.emoji; }
       bshadow.style.width = (D*0.95)+'px';
-      // knob at upper-right of the sphere
       const cx = 400, cy = 370 - D/2, r = D/2*0.72;
       bknob.style.left = (cx + r) + 'px';
       bknob.style.top  = (cy - r) + 'px';
+      const rh = '<span>'+o.ref[0]+'</span><small>'+o.ref[1]+'</small>';
+      if(refEl.dataset.k!==o.id){ refEl.innerHTML=rh; refEl.dataset.k=o.id; }
       chip.style.display='none';
     }
     refEl.style.display = (P==='size' && st.ref) ? 'block' : 'none';
     $('#bRef').style.display = P==='size' ? 'inline-block' : 'none';
 
-    const pr = PAIRS[P];
+    const pr = PR(P);
     $('#cHiEn').textContent = pr.hi.en; $('#cHiVi').textContent = pr.hi.vi;
     $('#cLoEn').textContent = pr.lo.en; $('#cLoVi').textContent = pr.lo.vi;
     $('#endHi').textContent = pr.hi.en.toUpperCase();
@@ -362,9 +542,13 @@ body.size .swatches{display:flex}
       lEn.textContent = '…';
       lVi.textContent = st.vi ? 'Keep dragging!' : '';
     }
-    $('#hint').textContent = P==='len'
-      ? 'Drag the green button (or drag sideways on the stage) to make the ruler longer or shorter. Tap a word card to stretch it automatically.'
-      : 'Drag the orange button (or drag on the stage) to make the ball bigger or smaller. Compare it with the apple.';
+    if(P==='len'){
+      $('#hint').textContent = o.id==='ruler'
+        ? 'Drag the green button (or drag sideways on the stage) to make the ruler longer or shorter. Tap a word card to stretch it automatically.'
+        : 'Drag the green button (or drag sideways on the stage) to make the '+o.name+' longer or shorter. Tap a word card to do it automatically.';
+    } else {
+      $('#hint').textContent = 'Drag the orange button (or drag on the stage) to make the '+o.name+' bigger or smaller. Compare it with the '+o.ref[1]+'.';
+    }
   }
 
   /* ---------- set value ---------- */
@@ -387,7 +571,7 @@ body.size .swatches{display:flex}
   }
 
   /* ---------- drag ---------- */
-  let dragging=false, sx=0, sy=0, sv=0;
+  let sx=0, sy=0, sv=0;
   stage.addEventListener('pointerdown', e=>{
     dragging=true; sx=e.clientX; sy=e.clientY; sv=st.v[st.pair];
     if(tween){ cancelAnimationFrame(tween); tween=null; }
@@ -408,7 +592,7 @@ body.size .swatches{display:flex}
     if(!dragging) return;
     dragging=false; stage.classList.remove('dragging');
     const w=wordOf(st.v[st.pair]);
-    if(w && st.sound){ clearTimeout(speakTimer); speakTimer=setTimeout(()=>speak(PAIRS[st.pair][w].en),150); }
+    if(w && st.sound){ clearTimeout(speakTimer); speakTimer=setTimeout(()=>speak(PR(st.pair)[w].en),150); }
   };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
@@ -417,28 +601,28 @@ body.size .swatches{display:flex}
   slider.addEventListener('input', ()=>{ setV(slider.value/100, true); });
   slider.addEventListener('change', ()=>{
     const w=wordOf(st.v[st.pair]);
-    if(w && st.sound){ clearTimeout(speakTimer); speakTimer=setTimeout(()=>speak(PAIRS[st.pair][w].en),150); }
+    if(w && st.sound){ clearTimeout(speakTimer); speakTimer=setTimeout(()=>speak(PR(st.pair)[w].en),150); }
   });
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     if(tween){cancelAnimationFrame(tween);tween=null;}
-    st.pair=t.dataset.pair; prevWord=wordOf(st.v[st.pair]); render();
+    st.pair=t.dataset.pair; prevWord=wordOf(st.v[st.pair]); flatKey=''; render();
   }));
   $('#cardHi').addEventListener('click',e=>{ if(e.target.closest('.spk'))return; animateTo(1); });
   $('#cardLo').addEventListener('click',e=>{ if(e.target.closest('.spk'))return; animateTo(0); });
-  $('#spkHi').addEventListener('click',e=>{ e.stopPropagation(); speak(PAIRS[st.pair].hi.en); });
-  $('#spkLo').addEventListener('click',e=>{ e.stopPropagation(); speak(PAIRS[st.pair].lo.en); });
+  $('#spkHi').addEventListener('click',e=>{ e.stopPropagation(); speak(PR(st.pair).hi.en); });
+  $('#spkLo').addEventListener('click',e=>{ e.stopPropagation(); speak(PR(st.pair).lo.en); });
   $('#bReset').addEventListener('click',()=>animateTo(.5));
   $('#bSound').addEventListener('click',e=>{ st.sound=!st.sound; e.currentTarget.classList.toggle('on',st.sound); e.currentTarget.textContent=(st.sound?'🔊':'🔇')+' Sound'; if(!st.sound&&'speechSynthesis' in window)speechSynthesis.cancel(); });
   $('#bVi').addEventListener('click',e=>{ st.vi=!st.vi; e.currentTarget.classList.toggle('on',st.vi); render(); });
   $('#bQuiz').addEventListener('click',e=>{ st.quiz=!st.quiz; st.revealed=false; e.currentTarget.classList.toggle('on',st.quiz); render(); });
-  $('#bReveal').addEventListener('click',()=>{ st.revealed=true; render(); const w=wordOf(st.v[st.pair]); if(w&&st.sound)speak(PAIRS[st.pair][w].en); });
+  $('#bReveal').addEventListener('click',()=>{ st.revealed=true; render(); const w=wordOf(st.v[st.pair]); if(w&&st.sound)speak(PR(st.pair)[w].en); });
   $('#bRef').addEventListener('click',e=>{ st.ref=!st.ref; e.currentTarget.classList.toggle('on',st.ref); render(); });
   $('#bFull').addEventListener('click',()=>{
     const d=document, el=d.documentElement;
     if(!d.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); }
     else { (d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d); }
   });
-  // colour swatches (sphere)
+  // colour swatches (ball only)
   const sws=$('#swatches');
   COLORS.forEach((c,i)=>{
     const b=document.createElement('button'); b.className='sw'+(i===0?' on':'');
