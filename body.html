@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bé ghép cơ thể</title>
+<meta name="claude:search" content="Trò chơi kéo thả cho trẻ em: ghép đầu, thân, tay, bàn tay, chân, bàn chân thành một bạn nhỏ hoàn chỉnh. Học từ tiếng Anh về bộ phận cơ thể, có phát âm. Body parts puzzle for kids.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cdeefd;--card:#fff;--ink:#173a5e;--slot:#7fa9c4;--accent:#ffc83d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#122b45;--card:#1f4266;--ink:#eef7ff;--slot:#7199bd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#122b45;--card:#1f4266;--ink:#eef7ff;--slot:#7199bd;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;text-align:center;user-select:none;-webkit-user-select:none}
+main{max-width:860px;margin:auto;padding:12px}
+h1{margin:0;font-size:2rem;font-weight:800}
+#msg{font-size:1.25rem;min-height:2em;margin:4px 0}
+.play{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start}
+#board{width:min(100%,360px);max-height:62vh}
+#tray{flex:1 1 280px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.piece{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:4px solid transparent;border-radius:20px;padding:6px;cursor:grab;touch-action:none}
+.piece svg{display:block;width:100%;height:64px;pointer-events:none}
+.piece.sel{border-color:var(--accent)}
+.piece:focus-visible,#again:focus-visible{outline:4px solid var(--ink)}
+.slot *{fill:transparent;stroke:var(--slot);stroke-width:3;stroke-dasharray:8 6}
+.slot{cursor:pointer}
+.slot .d{display:none}
+#ghost{position:fixed;width:110px;height:110px;pointer-events:none;transform:translate(-50%,-50%);z-index:9;display:none}
+#again{font:inherit;font-size:1.2rem;font-weight:800;background:var(--accent);color:#173a5e;border:0;border-radius:99px;padding:8px 28px;margin:12px;cursor:pointer}
+.dance{animation:dance .7s ease-in-out 4;transform-origin:50% 90%}
+@keyframes dance{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.shake{animation:shake .3s}
+@keyframes shake{33%{transform:translateX(-6px)}66%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.dance,.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Bé ghép cơ thể</h1>
+<p id="msg" aria-live="polite"></p>
+<div class="play">
+<svg id="board" viewBox="0 0 360 510" aria-label="Khung ghép cơ thể"></svg>
+<div id="tray"></div>
+</div>
+<button id="again">Chơi lại</button>
+</main>
+<svg id="ghost"></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="skin" cx=".45" cy=".4" r=".7"><stop offset=".5" stop-color="#f8cba6"/><stop offset="1" stop-color="#dc9f76"/></radialGradient>
+<linearGradient id="shirt" x1="0" x2="1"><stop stop-color="#c94f3d"/><stop offset=".45" stop-color="#f07a60"/><stop offset="1" stop-color="#bd4636"/></linearGradient>
+<linearGradient id="jean" x1="0" x2="1"><stop stop-color="#2b4a77"/><stop offset=".5" stop-color="#4a72a8"/><stop offset="1" stop-color="#29456e"/></linearGradient>
+<linearGradient id="hair" y2="1" x2=".4"><stop stop-color="#6b4330"/><stop offset="1" stop-color="#2c180f"/></linearGradient>
+</defs></svg>
+<script>
+const path=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const line=(d,c,w=2)=>`<path class="d" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const flip=s=>`<g transform="matrix(-1 0 0 1 360 0)">${s}</g>`;
+const ARM=path('M128 170Q100 192 88 224Q72 252 50 275L69 288Q94 264 108 238Q132 212 150 190Z','url(#skin)')+path('M142 148Q116 152 104 178L93 201L127 222L156 180Z','url(#shirt)')+line('M96 198L127 217','#a83c2e',3)+line('M88 227q7 1 11 7','#c4835c');
+const HAND=path('M50 275L69 287Q73 298 70 307L68 322Q63 328 60 321L60 312L56 329Q50 334 48 327L49 312L44 326Q38 330 37 323L41 309L34 318Q28 319 29 312L38 295Q35 288 28 288Q25 280 33 279Q43 279 50 275Z','url(#skin)')+line('M60 312l1-8M49 312l3-9M41 309l5-8M40 292q6 3 8 9','#c4835c',1.5);
+const LEG=path('M139 362H174Q171 388 170 402Q175 424 166 466H148Q139 428 143 402Q140 384 139 362Z','url(#skin)')+path('M129 298H180L177 368Q156 374 135 368Z','url(#jean)')+path('M147 446Q157 450 168 446L166 466H148Z','#fff')+line('M148 401q9 6 17 0','#c4835c')+line('M136 360q20 6 40 0M140 306q6 14 22 14','#9db8dc',1.5);
+const FOOT=path('M146 460H168Q176 478 170 492Q150 499 119 496Q104 493 108 483Q114 472 134 470Q144 468 146 460Z','#d93a36')+path('M108 486Q130 494 171 487L170 494Q150 501 118 498Q106 495 108 486Z','#f4f4f4')+line('M136 472l12 9M143 467l12 9M150 464l11 8','#fff',2.5);
+const eye=x=>`<g class="d"><ellipse cx="${x}" cy="83" rx="9" ry="6.5" fill="#fff"/><circle cx="${x}" cy="83" r="5" fill="#4a2b18"/><circle cx="${x}" cy="83" r="2.3" fill="#111"/><circle cx="${x+2}" cy="81" r="1.5" fill="#fff"/></g>`;
+const HEAD=path('M130 72q-14-2-11 14q3 14 15 14ZM230 72q14-2 11 14q-3 14-15 14Z','url(#skin)')+path('M128 68Q128 24 180 24Q232 24 232 68Q232 108 209 128Q195 141 180 141Q165 141 151 128Q128 108 128 68Z','url(#skin)')+path('M125 82Q112 14 176 13Q200 4 218 24Q249 34 235 84Q229 66 222 52Q196 60 166 42Q152 60 134 62Q128 70 125 82Z','url(#hair)')+eye(160)+eye(200)+line('M149 76q11-8 22 0M189 76q11-8 22 0','#4a2b18',2)+line('M149 70q10-5 21-1M190 69q11-4 21 1','#5a3420',3.5)+line('M180 88l-4 17q4 4 9 1','#c4835c')+path('M165 116q8-5 15-2q7-3 15 2q-15 16-30 0Z','#c65f5c')+line('M166 117q14 4 28 0','#8f3a3c',1.5);
+const BODY=path('M166 120H194V150Q180 164 166 150Z','url(#skin)')+path('M160 143Q180 162 200 143L232 150Q244 165 236 185L228 215L232 305Q180 317 128 305L132 215L124 185Q116 165 128 150Z','url(#shirt)')+line('M160 144q20 19 40 0','#a83c2e',4)+line('M134 200q10 12 8 30M226 200q-10 12-8 30M140 284q24 8 46 2','#a83c2e',2);
+// type, tên, hình, tâm, khung nhìn
+const P=[
+['body','Thân',BODY,[180,225],'116 116 128 198'],
+['head','Đầu',HEAD,[180,80],'112 6 136 140'],
+['arm','Cánh tay',ARM,[100,218],'46 144 114 148'],
+['arm','Cánh tay',flip(ARM),[260,218],'200 144 114 148'],
+['hand','Bàn tay',HAND,[52,302],'22 270 56 64'],
+['hand','Bàn tay',flip(HAND),[308,302],'282 270 56 64'],
+['leg','Chân',LEG,[155,385],'125 294 60 176'],
+['leg','Chân',flip(LEG),[205,385],'175 294 60 176'],
+['foot','Bàn chân',FOOT,[140,482],'102 456 78 46'],
+['foot','Bàn chân',flip(FOOT),[220,482],'180 456 78 46']
+];
+const EN={body:'body',head:'head',arm:'arm',hand:'hand',leg:'leg',foot:'foot'};
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const board=$('board'),tray=$('tray'),ghost=$('ghost');
+let filled,sel=null,start=null;
+
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+
+function reset(){
+  filled=new Set();sel=null;board.innerHTML='';tray.innerHTML='';board.classList.remove('dance');
+  P.forEach((p,i)=>{
+    const g=document.createElementNS(NS,'g');g.id='s'+i;g.classList.add('slot');g.innerHTML=p[2];
+    g.onclick=()=>{if(sel)place(sel,i)};
+    board.appendChild(g);
+  });
+  P.map((_,i)=>i).sort(()=>Math.random()-.5).forEach(i=>{
+    const p=P[i],b=document.createElement('button');
+    b.className='piece';b.dataset.i=i;
+    b.innerHTML=`<svg viewBox="${p[4]}">${p[2]}</svg>${EN[p[0]]}<br><small>${p[1]}</small>`;
+    b.onpointerdown=e=>{start=[e.clientX,e.clientY];pick(b);b.setPointerCapture(e.pointerId)};
+    b.onpointermove=e=>{
+      if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<8&&ghost.style.display!=='block')return;
+      ghost.setAttribute('viewBox',p[4]);ghost.innerHTML=p[2];
+      ghost.style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px`;
+    };
+    b.onpointerup=e=>{
+      if(ghost.style.display==='block')drop(b,e.clientX,e.clientY);
+      start=null;ghost.style.display='none';
+    };
+    b.onpointercancel=()=>{start=null;ghost.style.display='none'};
+    b.onclick=e=>{if(e.detail===0)pick(b,true)};
+    tray.appendChild(b);
+  });
+  $('msg').textContent='Kéo từng bộ phận vào đúng chỗ, hoặc chạm vào nó rồi chạm vào khung.';
+}
+
+function pick(b,keyboard){
+  sel=b;const type=P[b.dataset.i][0];
+  document.querySelectorAll('.piece').forEach(x=>x.classList.toggle('sel',x===b));
+  say(EN[type]);
+  // bàn phím: đặt thẳng vào chỗ đúng
+  if(keyboard)place(b,P.findIndex((p,i)=>p[0]===type&&!filled.has(i)));
+}
+
+function drop(b,x,y){
+  const m=board.getScreenCTM();
+  const pt=new DOMPoint(x,y).matrixTransform(m.inverse());
+  let best=-1,d=75;
+  P.forEach((p,i)=>{
+    const n=Math.hypot(pt.x-p[3][0],pt.y-p[3][1]);
+    if(!filled.has(i)&&p[0]===P[b.dataset.i][0]&&n<d){best=i;d=n}
+  });
+  if(best<0)wrong();else place(b,best);
+}
+
+function wrong(){
+  $('msg').textContent='Chưa đúng chỗ, bé thử lại nhé!';
+  board.classList.remove('shake');void board.getBoundingClientRect();board.classList.add('shake');
+}
+
+function place(b,i){
+  const type=P[b.dataset.i][0];
+  if(filled.has(i))return;
+  if(P[i][0]!==type)return wrong();
+  filled.add(i);
+  const g=$('s'+i);g.classList.remove('slot');g.onclick=null;
+  b.remove();sel=null;
+  if(filled.size===P.length){
+    $('msg').textContent='🎉 Giỏi quá! Bé đã ghép xong cả cơ thể! 🌟';
+    board.classList.remove('shake');board.classList.add('dance');say('Great job!');
+  }else{
+    $('msg').textContent=`Đúng rồi! ${EN[type]} là ${P[i][1].toLowerCase()}.`;say(EN[type]);
+  }
+}
+$('again').onclick=reset;
+reset();
+</script>
+</body>
+</html>
